@@ -7,6 +7,27 @@ describe("nvim-surround-wk", function()
 		nvim_surround_wk.teardown()
 	end)
 
+	it("falls back to default getchar in insert mode", function()
+		require("nvim-surround").setup({})
+		nvim_surround_wk.setup()
+		local orig_fn_getcharstr = vim.fn.getcharstr
+		local orig_get_mode = vim.api.nvim_get_mode
+		vim.fn.getcharstr = function()
+			return " "
+		end
+		vim.api.nvim_get_mode = function()
+			return { mode = "i", blocking = false }
+		end
+
+		local char = require("nvim-surround.input").get_char()
+
+		assert.are.same(" ", char)
+
+		vim.api.nvim_get_mode = orig_get_mode
+		vim.fn.getcharstr = orig_fn_getcharstr
+		nvim_surround_wk.teardown()
+	end)
+
 	describe("get_hints", function()
 		it("returns correct hints including formatted aliases", function()
 			require("nvim-surround").setup({})

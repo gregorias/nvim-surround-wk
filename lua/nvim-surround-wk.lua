@@ -44,6 +44,10 @@ end
 ---@return string|nil @The input character, or nil if an escape character is pressed.
 ---@nodiscard
 local get_char = function()
+	-- Which Key doesn't work in the insert mode.
+	if vim.api.nvim_get_mode().mode:sub(1, 1) == "i" then
+		return original_ns_get_char()
+	end
 	local config = require("nvim-surround.config")
 	return pick(M.get_hints(config.get_opts().surrounds, config.get_opts().aliases), "n")
 end
