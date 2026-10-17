@@ -59,6 +59,8 @@ require"nvim-surround".buffer_setup{
 
 - All available surrounds need to be preconfigured.
   Which Key doesn’t process unconfigured triggers.
+- Doesn’t show hints when wrapping the cursor without a motion, because Which
+  Key doesn’t work in the insert mode.
 - Can’t use the space character as a trigger.
   This is probably a Which Key bug/limitation.
 

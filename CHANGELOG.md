@@ -9,6 +9,12 @@ The format is based on [Keep a Changelog][kac], and this project adheres to
 
 ### Added
 
+## TBR — 2026-10-17
+
+### Fixed
+
+- Fix spurious characters when wrapping the insert mode cursor.
+
 ## 1.0.0 — 2026-06-08
 
 ### Added
