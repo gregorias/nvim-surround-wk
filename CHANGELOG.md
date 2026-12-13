@@ -9,6 +9,10 @@ The format is based on [Keep a Changelog][kac], and this project adheres to
 
 ### Added
 
+### Fixed
+
+- Removed the unused dependency on Coop.
+
 ## 1.1.0 — 2026-10-17
 
 ### Fixed

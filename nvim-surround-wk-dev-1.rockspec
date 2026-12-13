@@ -22,8 +22,7 @@ test_dependencies = {
 }
 
 build = {
+	-- No module list: LuaRocks picks up every module in lua/, and lazy.nvim treats
+	-- a builtin build without modules as a plain Lua plugin that needs no build.
 	type = "builtin",
-	modules = {
-		["nvim-surround-wk"] = "lua/nvim-surround-wk.lua",
-	},
 }
