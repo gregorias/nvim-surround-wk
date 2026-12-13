@@ -9,6 +9,8 @@ The format is based on [Keep a Changelog][kac], and this project adheres to
 
 ### Added
 
+## TBR — 2026-12-13
+
 ### Fixed
 
 - Removed the unused dependency on Coop.
