@@ -32,6 +32,7 @@ The format is based on [Keep a Changelog][kac], and this project adheres to
 - Migrated to a colocated Jujutsu repository.
 - Decoupled checks from Git hooks: run them with `just check`, or with
   `jj check` to also lint the current commit message.
+- Updated release scripts to Jujutsu.
 
 ## 1.1.1 — 2026-12-13
 

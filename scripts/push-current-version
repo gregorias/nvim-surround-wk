@@ -1,10 +1,21 @@
 #!/bin/bash
 # Pushes the current version.
+#
+# Works on Git and Jujutsu repos.
 
 set -euo pipefail
 
+USE_JJ=false
+if test -d '.jj'; then
+  USE_JJ=true
+fi
+
 new_version=$(bump-my-version show current_version)
-git push
-git push origin v$new_version
+
+if [ $USE_JJ = "true" ]; then
+  jj git push
+else
+  git push origin HEAD "v$new_version"
+fi
 
 echo "✅ Version $new_version pushed successfully!"

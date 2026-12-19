@@ -6,11 +6,17 @@ This is a documentation file for developers.
 
 This project requires the following tools:
 
+- [bump-my-version]
 - [Commitlint]
+- [fd]
+- [Gum]
+- [Jujutsu]
 - [Just]
 - [Lefthook]
 - [LuaRocks]
 - [Lychee]
+- [markdownlint-cli]
+- [Prettier]
 - [Stylua]
 
 Run the initialization script:
@@ -19,22 +25,37 @@ Run the initialization script:
 just init
 ```
 
+It sets up a colocated Jujutsu repository with the `jj check` and `jj ship`
+aliases.
+
 ## Ops
+
+### Checks
+
+Jujutsu doesn’t run Git hooks, so checks run on demand:
+
+- `just check` runs all checks on the working copy.
+- `jj check` runs all checks on the working copy and commitlint on the current
+  change (`@`, or `@-` if `@` is empty and has no description).
+- `jj ship` runs `jj check` and then pushes.
+- `just format` formats Lua and YAML files.
 
 ### Testing
 
 To generate and open a test coverage report:
 
 ```shell
-rm luacov.stats.out && just test && just generate-test-coverage-report && open index.html
+rm luacov.stats.out && just test && just generate-test-coverage-report && open luacov.report.html
 ```
 
 ### Version release & distribution
 
 1. Cut off a version in `CHANGELOG.md` by moving the content of “Unreleased” to
-   “TBR —\<date\>”.
+   “TBR — \<date\>”. Commit with `chore: cut off changelog`.
 1. Bump the version with a commit & tag:
    `just bump`.
+   It only works on an empty working copy (`jj new`), so it never mixes in
+   other work.
 1. Release the version commit & tag:
    `just push-current-version`.
 
@@ -143,3 +164,16 @@ Using LuaRocks lets me easily install and use Busted or LuaCov for tests.
 
 This functionality is not in Nvim-surround itself, because
 [the author themself wished so](https://github.com/kylechui/nvim-surround/pull/447#issuecomment-4639252305).
+
+[bump-my-version]: https://github.com/callowayproject/bump-my-version
+[Commitlint]: https://github.com/conventional-changelog/commitlint
+[fd]: https://github.com/sharkdp/fd
+[Gum]: https://github.com/charmbracelet/gum
+[Jujutsu]: https://github.com/jj-vcs/jj
+[Just]: https://just.systems/
+[Lefthook]: https://github.com/evilmartians/lefthook
+[LuaRocks]: https://luarocks.org/
+[Lychee]: https://github.com/lycheeverse/lychee
+[markdownlint-cli]: https://github.com/igorshubovych/markdownlint-cli
+[Prettier]: https://prettier.io/
+[Stylua]: https://github.com/JohnnyMorganz/StyLua
