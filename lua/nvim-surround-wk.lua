@@ -53,8 +53,8 @@ local get_char = function()
 	if vim.api.nvim_get_mode().mode:sub(1, 1) == "i" then
 		return assert(original_ns_get_char)()
 	end
-	local config = require("nvim-surround.config")
-	return pick(M.get_hints(config.get_opts().surrounds, config.get_opts().aliases), "n")
+	local opts = require("nvim-surround.config").get_opts()
+	return pick(M.get_hints(opts.surrounds, opts.aliases), "n")
 end
 
 ---Sets up the plugin.
