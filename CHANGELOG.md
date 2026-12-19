@@ -21,7 +21,7 @@ The format is based on [Keep a Changelog][kac], and this project adheres to
 
 ### Chores
 
-## TBR — 2026-12-19
+## 1.2.0 — 2026-12-19
 
 ### Added
 
