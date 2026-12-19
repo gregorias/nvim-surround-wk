@@ -96,7 +96,7 @@ M.teardown = function()
 	wk.add({
 		{
 			[1] = require("nvim-surround-wk.wk-plugin-state").plugin_keys,
-			[2] = "which-key-ignore",
+			hidden = true,
 			mode = { "n", "x" },
 		},
 	})
