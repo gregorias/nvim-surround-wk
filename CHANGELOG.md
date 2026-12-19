@@ -12,12 +12,22 @@ The format is based on [Keep a Changelog][kac], and this project adheres to
 - A `pkg.json` manifest for `vim.pack` (`:checkhealth vim.pack` checks the
   dependencies).
 
+### Changed
+
+### Deprecated
+
+### Removed
+
 ### Fixed
 
 - Calling `setup()` twice no longer makes insert-mode surrounds recurse forever.
 - `teardown()` without a prior `setup()` no longer breaks nvim-surround.
 - `teardown()` now actually hides the internal Which Key trigger.
 - Surrounds bound to multibyte characters now show up in hints.
+
+### Security
+
+### Chores
 
 ## 1.1.1 — 2026-12-13
 
