@@ -29,6 +29,8 @@ The format is based on [Keep a Changelog][kac], and this project adheres to
 
 ### Chores
 
+- Migrated to a colocated Jujutsu repository.
+
 ## 1.1.1 — 2026-12-13
 
 ### Fixed
