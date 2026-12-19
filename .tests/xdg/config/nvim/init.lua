@@ -4,8 +4,11 @@ vim.pack.add({
 		version = "master",
 	},
 	{
-		src = "https://github.com/gregorias/nvim-surround.git",
-		version = "feature/label",
+		src = "https://github.com/kylechui/nvim-surround",
+		-- Pinned for reproducibility: "feat: add labels to surrounds (#449)".
+		-- No release after v4.0.5 has labels yet. Keep in sync with
+		-- scripts/install-neovim-plugin-deps.sh.
+		version = "8b47db616ef658b8fc27e61db2896aa2f40134de",
 	},
 	{
 		src = "https://github.com/folke/which-key.nvim.git",
