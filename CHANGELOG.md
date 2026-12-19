@@ -9,6 +9,11 @@ The format is based on [Keep a Changelog][kac], and this project adheres to
 
 ### Added
 
+### Fixed
+
+- Calling `setup()` twice no longer makes insert-mode surrounds recurse forever.
+- `teardown()` without a prior `setup()` no longer breaks nvim-surround.
+
 ## 1.1.1 — 2026-12-13
 
 ### Fixed

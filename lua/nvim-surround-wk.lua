@@ -15,7 +15,12 @@ local pick = function(hints, mode)
 	return require("nvim-surround-wk.wk-plugin-state").selected_key
 end
 
-local original_ns_get_char = function() end
+---The original nvim-surround.input.get_char.
+---
+---Non-nil iff the plugin is set up.
+---
+---@type (fun(): string?)?
+local original_ns_get_char = nil
 
 ---Creates a table of available hints given surrounds and aliases.
 ---
@@ -46,14 +51,19 @@ end
 local get_char = function()
 	-- Which Key doesn't work in the insert mode.
 	if vim.api.nvim_get_mode().mode:sub(1, 1) == "i" then
-		return original_ns_get_char()
+		return assert(original_ns_get_char)()
 	end
 	local config = require("nvim-surround.config")
 	return pick(M.get_hints(config.get_opts().surrounds, config.get_opts().aliases), "n")
 end
 
---- Sets up the plugin.
+---Sets up the plugin.
+---
+---Calling it again without a teardown in between is a no-op.
 M.setup = function()
+	if original_ns_get_char then
+		return
+	end
 	local wk = require("which-key")
 	local ns_wk_plugin = require("nvim-surround-wk.wk-plugin")
 	wk.add({
@@ -72,10 +82,16 @@ M.setup = function()
 end
 
 ---Tears down the plugin.
+---
+---A no-op if the plugin is not set up.
 M.teardown = function()
+	if not original_ns_get_char then
+		return
+	end
 	local wk = require("which-key")
 	local ns_wk_plugin = require("nvim-surround-wk.wk-plugin")
 	require("nvim-surround.input").get_char = original_ns_get_char
+	original_ns_get_char = nil
 	require("which-key.plugins").plugins[ns_wk_plugin.name] = nil
 	wk.add({
 		{

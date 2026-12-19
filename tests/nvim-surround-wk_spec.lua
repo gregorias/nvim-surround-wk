@@ -28,6 +28,37 @@ describe("nvim-surround-wk", function()
 		nvim_surround_wk.teardown()
 	end)
 
+	it("is idempotent when set up twice", function()
+		require("nvim-surround").setup({})
+		local orig_ns_get_char = require("nvim-surround.input").get_char
+		nvim_surround_wk.setup()
+		nvim_surround_wk.setup()
+		local orig_fn_getcharstr = vim.fn.getcharstr
+		local orig_get_mode = vim.api.nvim_get_mode
+		vim.fn.getcharstr = function()
+			return "x"
+		end
+		vim.api.nvim_get_mode = function()
+			return { mode = "i", blocking = false }
+		end
+
+		-- A second setup must not save the patched get_char as the original,
+		-- which would make this call recurse forever.
+		local char = require("nvim-surround.input").get_char()
+
+		vim.api.nvim_get_mode = orig_get_mode
+		vim.fn.getcharstr = orig_fn_getcharstr
+		nvim_surround_wk.teardown()
+		assert.are.same("x", char)
+		assert.are.same(orig_ns_get_char, require("nvim-surround.input").get_char)
+	end)
+
+	it("leaves nvim-surround intact on teardown without setup", function()
+		local orig_ns_get_char = require("nvim-surround.input").get_char
+		nvim_surround_wk.teardown()
+		assert.are.same(orig_ns_get_char, require("nvim-surround.input").get_char)
+	end)
+
 	describe("get_hints", function()
 		it("returns correct hints including formatted aliases", function()
 			require("nvim-surround").setup({})
