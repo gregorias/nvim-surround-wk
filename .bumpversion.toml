@@ -17,3 +17,8 @@ message = "chore: bump {current_version} → {new_version}"
 [[tool.bumpversion.files]]
 filename = "CHANGELOG.md"
 search = "TBR"
+
+[[tool.bumpversion.files]]
+filename = "pkg.json"
+search = "\"version\": \"{current_version}\""
+replace = "\"version\": \"{new_version}\""

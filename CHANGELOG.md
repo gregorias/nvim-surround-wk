@@ -9,6 +9,9 @@ The format is based on [Keep a Changelog][kac], and this project adheres to
 
 ### Added
 
+- A `pkg.json` manifest for `vim.pack` (`:checkhealth vim.pack` checks the
+  dependencies).
+
 ### Fixed
 
 - Calling `setup()` twice no longer makes insert-mode surrounds recurse forever.

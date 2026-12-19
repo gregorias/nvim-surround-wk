@@ -36,6 +36,17 @@ Install the plugin with your preferred package manager, such as [Lazy]:
 }
 ```
 
+or Neovim’s built-in `vim.pack`:
+
+```lua
+vim.pack.add({
+  "https://github.com/kylechui/nvim-surround",
+  "https://github.com/folke/which-key.nvim",
+  "https://github.com/gregorias/nvim-surround-wk",
+})
+require("nvim-surround-wk").setup()
+```
+
 ## 🚀 Usage
 
 Nvim-surround-wk uses a `label` in a surround definition.
