@@ -60,6 +60,14 @@ describe("nvim-surround-wk", function()
 	end)
 
 	describe("get_hints", function()
+		it("keeps multibyte characters and drops invalid_key_behavior", function()
+			local hints = nvim_surround_wk.get_hints({
+				["ö"] = { label = "ö…ö" },
+				invalid_key_behavior = {},
+			}, {})
+			assert.are.same({ ["ö"] = "ö…ö" }, hints)
+		end)
+
 		it("returns correct hints including formatted aliases", function()
 			require("nvim-surround").setup({})
 			local hints = nvim_surround_wk.get_hints(

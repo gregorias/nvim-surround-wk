@@ -31,8 +31,8 @@ local original_ns_get_char = nil
 M.get_hints = function(surrounds, aliases)
 	local hints = {}
 	for char, surround in pairs(surrounds) do
-		-- Throw away "invalid_key_behavior" if present.
-		if string.len(char) == 1 then
+		-- Throw away "invalid_key_behavior" if present, but keep multibyte characters.
+		if vim.fn.strchars(char) == 1 then
 			hints[char] = surround.label or char
 		end
 	end

@@ -14,6 +14,7 @@ The format is based on [Keep a Changelog][kac], and this project adheres to
 - Calling `setup()` twice no longer makes insert-mode surrounds recurse forever.
 - `teardown()` without a prior `setup()` no longer breaks nvim-surround.
 - `teardown()` now actually hides the internal Which Key trigger.
+- Surrounds bound to multibyte characters now show up in hints.
 
 ## 1.1.1 — 2026-12-13
 
