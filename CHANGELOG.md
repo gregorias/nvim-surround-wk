@@ -9,6 +9,22 @@ The format is based on [Keep a Changelog][kac], and this project adheres to
 
 ### Added
 
+### Changed
+
+### Deprecated
+
+### Removed
+
+### Fixed
+
+### Security
+
+### Chores
+
+## TBR — 2026-12-19
+
+### Added
+
 - A `pkg.json` manifest for `vim.pack` (`:checkhealth vim.pack` checks the
   dependencies).
 
